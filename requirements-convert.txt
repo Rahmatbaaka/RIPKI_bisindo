@@ -1,0 +1,4 @@
+# Pasang di venv terpisah/sementara; tensorflowjs belum diuji pada TF 2.21
+tensorflow==2.21.0
+tensorflowjs
+numpy

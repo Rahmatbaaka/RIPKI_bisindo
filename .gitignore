@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+_archive_flask/
+models_src/
+bisindo_data_collector/bisindo_dataset_*/
+*.npy
+*.npz
+*.keras
+*.h5
+*.tflite
+!training/evaluation_results/
+!training/evaluation_results/**

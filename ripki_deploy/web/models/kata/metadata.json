@@ -1,0 +1,54 @@
+{
+  "dataset": "kata",
+  "selected_architecture": "gru_baseline",
+  "keras_model_file": "bisindo_kata_best.keras",
+  "tflite_model_file": "bisindo_kata_best.tflite",
+  "input_shape": [
+    45,
+    252
+  ],
+  "preprocessing": {
+    "wrist_centered": true,
+    "palm_scale_normalized": true,
+    "include_velocity_features": true
+  },
+  "metrics": {
+    "test_accuracy": 0.9825,
+    "top_3_accuracy": 0.9956,
+    "macro_f1": 0.9833,
+    "mean_latency_ms": 221.85,
+    "realtime_fps": 4.5
+  },
+  "num_classes": 29,
+  "class_names": [
+    "00_saya",
+    "01_kamu",
+    "02_terima_kasih",
+    "03_tolong",
+    "04_halo",
+    "05_maaf",
+    "06_sama_sama",
+    "07_permisi",
+    "08_dia",
+    "09_kita",
+    "10_nama",
+    "11_ya",
+    "12_tidak",
+    "13_baik",
+    "14_makan",
+    "15_minum",
+    "16_mau",
+    "17_pergi",
+    "18_datang",
+    "19_belajar",
+    "20_mengerti",
+    "21_apa",
+    "22_siapa",
+    "23_di_mana",
+    "24_perkenalkan",
+    "25_kopi",
+    "26_assalamualaikum",
+    "27_waalaikumussalam",
+    "28_salam_kenal"
+  ]
+}

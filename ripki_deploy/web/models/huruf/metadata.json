@@ -1,0 +1,51 @@
+{
+  "dataset": "huruf",
+  "selected_architecture": "lstm_baseline",
+  "keras_model_file": "bisindo_huruf_best.keras",
+  "tflite_model_file": "bisindo_huruf_best.tflite",
+  "input_shape": [
+    20,
+    252
+  ],
+  "preprocessing": {
+    "wrist_centered": true,
+    "palm_scale_normalized": true,
+    "include_velocity_features": true
+  },
+  "metrics": {
+    "test_accuracy": 1.0,
+    "top_3_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "mean_latency_ms": 112.29,
+    "realtime_fps": 8.9
+  },
+  "num_classes": 26,
+  "class_names": [
+    "00_a",
+    "01_b",
+    "02_c",
+    "03_d",
+    "04_e",
+    "05_f",
+    "06_g",
+    "07_h",
+    "08_i",
+    "09_j",
+    "10_k",
+    "11_l",
+    "12_m",
+    "13_n",
+    "14_o",
+    "15_p",
+    "16_q",
+    "17_r",
+    "18_s",
+    "19_t",
+    "20_u",
+    "21_v",
+    "22_w",
+    "23_x",
+    "24_y",
+    "25_z"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "dataset": "angka",
+  "selected_architecture": "lstm_baseline",
+  "keras_model_file": "bisindo_angka_best.keras",
+  "tflite_model_file": "bisindo_angka_best.tflite",
+  "input_shape": [
+    20,
+    252
+  ],
+  "preprocessing": {
+    "wrist_centered": true,
+    "palm_scale_normalized": true,
+    "include_velocity_features": true
+  },
+  "metrics": {
+    "test_accuracy": 1.0,
+    "top_3_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "mean_latency_ms": 103.09,
+    "realtime_fps": 9.7
+  },
+  "num_classes": 10,
+  "class_names": [
+    "01_1",
+    "02_2",
+    "03_3",
+    "04_4",
+    "05_5",
+    "06_6",
+    "07_7",
+    "08_8",
+    "09_9",
+    "10_10"
+  ]
+}

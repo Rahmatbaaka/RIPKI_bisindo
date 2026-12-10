@@ -1,0 +1,2 @@
+# Dependensi dipusatkan di root workspace
+-r ../requirements-collector.txt

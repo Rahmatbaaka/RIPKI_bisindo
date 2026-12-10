@@ -1,0 +1,10 @@
+model_name,best_epoch,total_params,model_size_mb,test_accuracy,top_3_accuracy,macro_f1,mean_latency_ms,p95_latency_ms,realtime_fps,fit_diagnosis,dataset,train_time_sec
+lstm_baseline,25,264986,3.09,1.0,1.0,1.0,112.29,148.93,8.9,Good Fit (Epoch 25 | Gap: -0.0030),huruf,233.42
+lstm_deep,24,396570,4.6,0.9917,1.0,0.9915,210.09,283.15,4.8,Good Fit (Epoch 24 | Gap: -0.0098),huruf,429.36
+lstm_regularized,21,724762,8.36,0.9835,1.0,0.9837,197.61,261.39,5.1,Good Fit (Epoch 21 | Gap: -0.0202),huruf,566.96
+bilstm_baseline,27,429338,4.98,0.9835,1.0,0.9837,197.23,260.06,5.1,Good Fit (Epoch 27 | Gap: -0.0012),huruf,464.55
+bilstm_deep,23,823578,9.51,0.9917,1.0,0.9922,389.92,508.7,2.6,Good Fit (Epoch 23 | Gap: -0.0015),huruf,687.65
+bilstm_regularized,34,1611034,18.52,0.9917,0.9917,0.9915,390.15,517.74,2.6,Good Fit (Epoch 34 | Gap: -0.0071),huruf,1689.76
+gru_baseline,49,232474,2.72,0.9917,0.9917,0.9922,137.85,185.17,7.3,Good Fit (Epoch 49 | Gap: -0.0009),huruf,339.12
+gru_deep,21,331546,3.86,0.9917,0.9917,0.9915,264.04,341.58,3.8,Good Fit (Epoch 21 | Gap: -0.0033),huruf,309.73
+gru_regularized,31,578074,6.68,0.9835,1.0,0.9845,268.6,359.52,3.7,Good Fit (Epoch 31 | Gap: -0.0062),huruf,685.12

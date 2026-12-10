@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIPKI - Isyarat BISINDO ke teks</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke konten</a>
+
+<div class="os-window" id="win" data-view="welcome">
+  <header class="window-header">
+    <div class="window-controls" aria-hidden="true">
+      <span class="ctrl-dot dot-purple"></span><span class="ctrl-dot dot-orange"></span><span class="ctrl-dot dot-lime"></span>
+    </div>
+    <p class="window-title">Melihat gerak, membaca makna, dan menyatukan komunikasi seketika.</p>
+    <div class="header-actions">
+      <nav aria-label="Halaman">
+        <a href="index.html" data-route="welcome" aria-current="page">Beranda</a>
+        <a href="index.html#terjemahkan" data-route="terjemahkan">Terjemahkan</a>
+        <a href="index.html#panduan" data-route="panduan">Panduan kata</a>
+      </nav>
+      <button class="btn-pill-header" id="fsToggle" type="button" aria-pressed="false" hidden>⛶ Layar penuh</button>
+    </div>
+  </header>
+
+  <main id="utama" class="window-body" tabindex="-1">
+
+    <!-- Halaman 1: sambutan -->
+    <div id="view-welcome" class="view">
+      <div class="hero">
+        <h1 class="chunky-title" id="h-welcome" tabindex="-1">WELCOME ON RIPKI</h1>
+        <p class="description-mono">RIPKI menerjemahkan isyarat BISINDO (Kata, Huruf, dan Angka) menjadi teks secara berkesinambungan.</p>
+        <p class="description-mono description-spacing">MediaPipe membaca titik-titik tangan langsung di browser Anda, lalu model deep learning mencocokkannya dengan isyarat yang dikenal.</p>
+      </div>
+      <div class="welcome-footer">
+        <p class="team-tag">©Team7</p>
+        <button id="btn-start" class="btn-start" type="button">Mulai</button>
+      </div>
+    </div>
+
+    <!-- Halaman 2: kamera dan transkrip -->
+    <div id="view-app" class="view" hidden>
+      <h1 id="h-app" tabindex="-1">Isyarat BISINDO menjadi teks</h1>
+      <p class="lead">Pilih mode deteksi (Kata, Huruf, atau Angka), nyalakan kamera, lalu berisyaratlah. Setiap deteksi terkunci memiliki jeda 2 detik sebelum isyarat berikutnya.</p>
+
+      <div class="workspace">
+        <section class="camera-card" aria-label="Kamera">
+          <!-- Pemilih Mode Multi-Model -->
+          <div class="row" role="group" aria-label="Mode deteksi" style="margin-bottom: 0.75rem; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" class="primary" data-mode="kata">Mode: Kata (45 frame)</button>
+            <button type="button" data-mode="huruf">Mode: Huruf (20 frame)</button>
+            <button type="button" data-mode="angka">Mode: Angka (20 frame)</button>
+          </div>
+
+          <div class="stage" id="stage" data-state="idle">
+            <div class="feed">
+              <video id="video" playsinline muted></video>
+              <canvas id="overlay" aria-hidden="true"></canvas>
+            </div>
+            <p class="stage-msg" id="stageMsg" role="status">Kamera mati. Tekan Mulai kamera.</p>
+          </div>
+          <div class="row">
+            <button class="back" id="btnBack" type="button">Kembali</button>
+            <button class="primary" id="start" type="button">Mulai kamera</button>
+            <button class="danger" id="stop" type="button" hidden>Hentikan kamera</button>
+            <label class="check"><input type="checkbox" id="mirror" checked> Balik tampilan (cermin)</label>
+          </div>
+          <ul class="chips" aria-label="Status">
+            <li id="chipCam">Kamera: mati</li>
+            <li id="chipHand">Tangan: -</li>
+            <li id="chipModel">Model: memuat</li>
+          </ul>
+          <p class="note" id="modelNote" role="status" hidden></p>
+          <button type="button" id="retry" hidden>Coba lagi muat model</button>
+
+          <div class="confirm">
+            <p id="detected" aria-live="polite">Terdeteksi: -</p>
+            <div id="pips" role="progressbar" aria-label="Konfirmasi isyarat" aria-valuemin="0" aria-valuenow="0" aria-valuemax="3"><i></i><i></i><i></i></div>
+          </div>
+          <canvas id="probe" hidden></canvas>
+        </section>
+
+        <section class="transcript-card output" aria-label="Hasil terjemahan">
+          <div class="card-pin" aria-hidden="true"></div>
+          <div class="transcript-header">
+            <h2 class="card-title">Transkrip</h2>
+            <span class="live-badge" id="liveBadge" aria-hidden="true">STANDBY</span>
+          </div>
+          <div class="transcript-box" id="transcriptBox" data-empty="yes">
+            <p id="transcript" aria-live="polite"></p>
+            <p class="placeholder">Belum ada teks. Mulai kamera lalu berisyaratlah.</p>
+          </div>
+          <div class="tools">
+            <button type="button" id="space" disabled><span aria-hidden="true">␣</span> Spasi</button>
+            <button type="button" id="undo" disabled><span aria-hidden="true">↩️</span> Hapus terakhir</button>
+            <button type="button" id="clear" disabled><span aria-hidden="true">🗑️</span> Bersihkan semua</button>
+            <button type="button" id="copy" disabled><span aria-hidden="true">📋</span> Salin</button>
+            <button type="button" id="speak" disabled><span aria-hidden="true">🔊</span> Ucapkan</button>
+            <button type="button" id="bigOpen" disabled><span aria-hidden="true">🔎</span> Teks besar</button>
+          </div>
+          <p class="copy-note" id="copyNote" role="status"></p>
+          <div class="row">
+            <label class="check">Ukuran teks <input type="range" id="textSize" min="1.2" max="4" step="0.2" value="2"></label>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="beep"> Bunyi saat isyarat terkunci</label>
+          </div>
+        </section>
+      </div>
+
+      <section id="panduan" class="section" aria-labelledby="h-panduan">
+        <h2 id="h-panduan">Kosakata yang didukung</h2>
+        <p>Daftar kata pada model Kata (selain itu tersedia mode Huruf A–Z dan Angka 1–10).</p>
+        <ul class="words" id="wordList"></ul>
+      </section>
+
+      <section id="batasan" class="section" aria-labelledby="h-batasan">
+        <h2 id="h-batasan">Batasan dan privasi</h2>
+        <ul class="plain">
+          <li>RIPKI alat bantu. RIPKI bukan pengganti juru bahasa isyarat profesional.</li>
+          <li>Kosakata terbatas dan belum menangkap ekspresi wajah atau gerak mulut.</li>
+          <li>Video kamera dan inferensi model diproses sepenuhnya di browser Anda; tidak ada data yang dikirim ke server.</li>
+          <li>Jika ada orang lain di depan kamera, minta izinnya lebih dulu.</li>
+        </ul>
+      </section>
+    </div>
+
+    <noscript><p class="note">RIPKI membutuhkan JavaScript untuk membuka kamera dan menerjemahkan isyarat.</p></noscript>
+  </main>
+</div>
+
+<!-- Teks besar -->
+<div id="big" class="big" role="dialog" aria-modal="true" aria-labelledby="big-title" hidden>
+  <div class="os-window">
+    <header class="window-header header-orange">
+      <div class="window-controls" aria-hidden="true">
+        <span class="ctrl-dot dot-purple"></span><span class="ctrl-dot dot-orange"></span><span class="ctrl-dot dot-lime"></span>
+      </div>
+      <p class="window-title" id="big-title">Teks besar</p>
+      <button type="button" class="btn-pill-header" id="bigClose">Tutup</button>
+    </header>
+    <div class="big-body"><p id="big-text"></p></div>
+  </div>
+</div>
+
+<script src="vendor/tfjs/tf.min.js"></script>
+<script src="js/ui.js"></script>
+<script type="module" src="js/translate.js"></script>
+</body>
+</html>

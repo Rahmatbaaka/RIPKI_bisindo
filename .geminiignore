@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+bisindo_dataset/
+*.task
+*.npy
+*.mp4

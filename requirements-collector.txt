@@ -1,0 +1,8 @@
+# Dependensi collector & uji lokal (sesuai pip freeze venv collector)
+mediapipe==1.2.3
+opencv-python==4.11.0.86
+numpy==1.26.4
+tensorflow==2.21.0
+streamlit==1.67.0
+matplotlib==3.11.2
+pandas==3.0.6
