@@ -24,6 +24,7 @@ Seluruh proses pelacakan kerangka tangan (*MediaPipe Hand Landmarker*) dan infer
 | Nama Lengkap | NIM | Peran | Cakupan Modul |
 | :--- | :--- | :--- | :--- |
 | **Rahmat Hidayat** | `25051204070` | *Machine Learning Engineer* | Rekayasa 252 fitur, augmentasi data, komparasi 27 model RNN, & evaluasi (`training/`, `scripts/features.py`) |
+| **Izad Emil Laahut** | `25051204147` | *Frontend Engineer* | *Camera loop* browser, *sliding window*, filter *threshold/cooldown*, transkrip & TTS (`ripki_deploy/web/`) |
 
 
 ---
