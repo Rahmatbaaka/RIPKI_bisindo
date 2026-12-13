@@ -11,5 +11,4 @@ bisindo_data_collector/bisindo_dataset_*/
 *.keras
 *.h5
 *.tflite
-!training/evaluation_results/
-!training/evaluation_results/**
+_docs_laporan/

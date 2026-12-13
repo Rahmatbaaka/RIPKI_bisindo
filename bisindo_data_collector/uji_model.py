@@ -73,4 +73,4 @@ if __name__ == "__main__":
         time_steps=45,
         num_features=126,
     )
-    detector.run_webcam(extractor=extractor, camera_index=1)
+    detector.run_webcam(extractor=extractor, camera_index=0)
