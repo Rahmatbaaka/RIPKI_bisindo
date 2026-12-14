@@ -26,7 +26,7 @@ Seluruh proses pelacakan kerangka tangan (*MediaPipe Hand Landmarker*) dan infer
 | **Rahmat Hidayat** | `25051204070` | *Machine Learning Engineer* | Rekayasa 252 fitur, augmentasi data, komparasi 27 model RNN, & evaluasi (`training/`, `scripts/features.py`) |
 | **Izad Emil Laahut** | `25051204147` | *Frontend Engineer* | *Camera loop* browser, *sliding window*, filter *threshold/cooldown*, transkrip & TTS (`ripki_deploy/web/`) |
 | **Muhammad Ghazwan Caesaryan** | `25051204097` | *Backend & Deployment Engineer* | Konversi `.keras` ke `.tfjs`, uji paritas Python–JS, aset offline, & deployment HF Space (`scripts/`, `tests/`, `ripki_deploy/web/`) |
-
+| *Rifqi Ilham Rizqullah* | 25051204209 | Computer Vision Engineer | Akuisisi data webcam, ekstraksi 126 landmark 2 tangan, & validasi .npy (bisindo_data_collector/) |
 
 ---
 
